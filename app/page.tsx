@@ -1,58 +1,61 @@
-import { DeployButton } from "@/components/deploy-button";
-import { EnvVarWarning } from "@/components/env-var-warning";
-import { AuthButton } from "@/components/auth-button";
-import { Hero } from "@/components/hero";
-import { ThemeSwitcher } from "@/components/theme-switcher";
-import { ConnectSupabaseSteps } from "@/components/tutorial/connect-supabase-steps";
-import { SignUpUserSteps } from "@/components/tutorial/sign-up-user-steps";
-import { hasEnvVars } from "@/lib/utils";
-import Link from "next/link";
-import { Suspense } from "react";
+import Script from 'next/script';
 
 export default function Home() {
   return (
-    <main className="min-h-screen flex flex-col items-center">
-      <div className="flex-1 w-full flex flex-col gap-20 items-center">
-        <nav className="w-full flex justify-center border-b border-b-foreground/10 h-16">
-          <div className="w-full max-w-5xl flex justify-between items-center p-3 px-5 text-sm">
-            <div className="flex gap-5 items-center font-semibold">
-              <Link href={"/"}>Next.js Supabase Starter</Link>
-              <div className="flex items-center gap-2">
-                <DeployButton />
-              </div>
-            </div>
-            {!hasEnvVars ? (
-              <EnvVarWarning />
-            ) : (
-              <Suspense>
-                <AuthButton />
-              </Suspense>
-            )}
-          </div>
-        </nav>
-        <div className="flex-1 flex flex-col gap-20 max-w-5xl p-5">
-          <Hero />
-          <main className="flex-1 flex flex-col gap-6 px-4">
-            <h2 className="font-medium text-xl mb-4">Next steps</h2>
-            {hasEnvVars ? <SignUpUserSteps /> : <ConnectSupabaseSteps />}
-          </main>
-        </div>
+    <div style={{
+      padding: '60px 20px',
+      fontFamily: 'system-ui, sans-serif',
+      textAlign: 'center',
+      maxWidth: '600px',
+      margin: '0 auto',
+      color: '#333'
+    }}>
+      {/* 1. 서비스 메인 헬로우월드 영역 */}
+      <h1 style={{ fontSize: '2.5rem', marginBottom: '10px' }}>👋 Hello World!</h1>
+      <p style={{ color: '#666', fontSize: '1.1rem' }}>
+        맥미니 기본형 로컬 서버에서 MVP 템플릿 구동에 성공했습니다.
+      </p>
 
-        <footer className="w-full flex items-center justify-center border-t mx-auto text-center text-xs gap-8 py-16">
-          <p>
-            Powered by{" "}
-            <a
-              href="https://supabase.com/?utm_source=create-next-app&utm_medium=template&utm_term=nextjs"
-              target="_blank"
-              className="font-bold hover:underline"
-              rel="noreferrer"
-            >
-              Supabase
-            </a>
-          </p>
-          <ThemeSwitcher />
-        </footer>
+      {/* 구분선 */}
+      <hr style={{ margin: '40px 0', border: '0', borderTop: '1px solid #eaeaea' }} />
+
+      {/* 2. 구글 애드센스 광고 데모 박스 */}
+      <div style={{
+        background: '#f9f9f9',
+        padding: '30px 20px',
+        border: '2px dashed #b4b4b4',
+        borderRadius: '12px',
+        position: 'relative'
+      }}>
+        <span style={{
+          position: 'absolute',
+          top: '-10px',
+          left: '20px',
+          background: '#fff',
+          padding: '0 8px',
+          fontSize: '12px',
+          color: '#888',
+          fontWeight: 'bold'
+        }}>
+          구글 애드센스 광고 영역
+        </span>
+
+        {/* 실제 구글 애드센스 광고가 노출될 인라인 태그 */}
+        <ins className="adsbygoogle"
+          style={{ display: 'block', minHeight: '100px' }}
+          data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" // 추후 발급받을 본인 광고 ID 입력
+          data-ad-slot="XXXXXXXXXX"
+          data-ad-format="auto"
+          data-full-width-responsive="true"></ins>
       </div>
-    </main>
+
+      {/* 3. Next.js 제공 광고용 비동기 스크립트 인젝션 */}
+      <Script
+        async
+        src="https://googlesyndication.com"
+        crossOrigin="anonymous"
+        strategy="afterInteractive"
+      />
+    </div>
   );
 }
